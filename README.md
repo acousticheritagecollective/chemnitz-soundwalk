@@ -2,7 +2,8 @@
 
 **Immersive 360° soundwalk with 4th-order ambisonics spatial audio — Chemnitz, European Capital of Culture 2025**
 
-![Acoustic Heritage Collective](portada.jpg)
+![capforvideocover](https://github.com/user-attachments/assets/0cc9777b-53eb-4f14-b628-051b5b86cab1)
+
 
 ## About
 
