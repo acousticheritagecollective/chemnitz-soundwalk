@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Soundwalking the Culture Trail Höhenweg</title>
+  <link rel="icon" type="image/x-icon" href="ahc.ico" />
+  <!-- Google Font: Hanken Grotesk -->
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Hanken Grotesk', sans-serif;
+      background: #f6f7f2;
+      color: #424240;
+      line-height: 1.2;
+    }
+
+    /* First page (video) */
+    .video-section {
+      position: relative;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .video-section video {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      min-width: 100%;
+      min-height: 100%;
+      transform: translate(-50%, -50%);
+      object-fit: cover;
+    }
+
+ #header-logo {
+      position: absolute;
+      top: 2%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 25%;
+      max-width: 200px;
+      height: auto;
+    }
+
+    #title-logo {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 70%;
+      height: auto;
+      max-width: 800px;
+    }
+
+    #footer-logo {
+      position: absolute;
+      bottom: 15%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 70%;
+      max-width: 700px;
+      height: auto;
+    }
+
+    .scroll-down {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 2rem;
+      color: white;
+      text-decoration: none;
+      animation: bounce 2s infinite;
+    }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* Content pages */
+    .text-section {
+      padding: 6vh 10vw;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    h1, h2 {
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+    h1 { font-size: 1.5rem; }
+    h2 { font-size: 1.1rem; margin-top: 1.5rem; }
+
+    p {
+      font-weight: 300;
+      font-size: 1.1rem;
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    p.visible { opacity: 1; transform: translateY(0); }
+
+    /* Embeds */
+    iframe { width: 100%; border: none; }
+    .youtube-embed { aspect-ratio: 16/9; margin-bottom: 2rem; }
+    .bandcamp-embed { height: 150px; margin-bottom: 2rem; }
+
+    /* IMAGE GALLERY */
+    .gallery-title {
+      font-weight: 700;
+      font-size: 1.4rem;
+      margin: 2rem 0 1rem;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .gallery figure {
+      margin: 0;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #e9eadf;
+      cursor: pointer;
+    }
+    .gallery img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1/1;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+    .gallery img:hover { transform: scale(1.02); }
+
+    /* Lightbox */
+    .lightbox {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      justify-content: center;
+      align-items: center;
+    }
+    .lightbox img {
+      max-width: 90%;
+      max-height: 80%;
+      border-radius: 12px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox .close,
+    .lightbox .prev,
+    .lightbox .next {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255,255,255,0.7);
+      color: #000;
+      font-size: 2rem;
+      padding: 0.5rem 1rem;
+      border-radius: 50%;
+      cursor: pointer;
+      user-select: none;
+    }
+    .lightbox .close {
+      top: 5%;
+      right: 5%;
+      transform: none;
+    }
+    .lightbox .prev { left: 5%; }
+    .lightbox .next { right: 5%; }
+
+    /* Mobile tweaks */
+    @media (max-width: 768px) {
+      h1 { font-size: 1.6rem; }
+      h2, .gallery-title { font-size: 1.2rem; }
+      p  { font-size: 1rem; }
+      .gallery { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- First page: background video -->
+  <section class="video-section">
+    <video autoplay muted loop playsinline preload="auto">
+      <source src="chemnitz.mp4" type="video/mp4" />
+      Your browser does not support HTML5 video.
+    </video>
+    <img id="header-logo" src="logo-header.png" alt="Header Logo">
+    <img id="title-logo" src="logo-title.png" alt="Title Logo">
+    <img id="footer-logo" src="logo-footer.png" alt="Footer Logo">
+    <a href="#text-section" class="scroll-down">&#x25BC;</a>
+  </section>
+
+  <!-- Text section with gallery inside -->
+  <section class="text-section" id="text-section">
+    <h1>SOUNDWALKING THE CULTURE TRAIL HÖHENWEG</h1>
+
+    <p>As part of Chemnitz’s celebration as the European Capital of Culture 2025, this project proposed a free soundwalking experience along the Culture Trail Höhenweg 2025. This initiative brought participants closer to the acoustic and cultural identity of this remarkable space.</p>
+
+    <p>Soundwalking, a practice developed by researcher Hildegard Westerkamp, combined active listening and walking to explore the auditory environment. Before each walk, participants received a brief introduction to the methodology and theory, fostering deeper engagement with the surrounding soundscape.</p>
+
+    <p>During the soundwalk, participants were provided with paper and pencil to describe some of the spaces they heard. In this way, active participation was encouraged, involving them in the creation of different narratives associated with listening.</p>
+
+    <p>By engaging residents and visitors with the Culture Trail Höhenweg 2025 through soundwalking, the project highlighted the importance of listening as a tool for cultural appreciation and community connection. It fostered an innovative and accessible approach to urban cultural exploration, creating lasting value for Chemnitz and its role as a European cultural hub.</p>
+<br>
+<br>
+
+    <h2>EXPERIENCE THE IMMERSIVE SOUNDWALK - 360 VERSION + 4th ORDER AMBISONICS DECODING</h2>
+ <p>1) Click Load button, then 2) Press PLAY icon in the 360 video and 3) Click and drag to explore in 360° sound (HEADPHONES RECOMMENDED!)</p>
+<div id="overlay">
+        <div id="topfill"></div>
+
+    </div>
+
+    <button onclick="init()">load</button>
+    <button onclick="stop()">stop</button>
+    
+    <video-js id='hoast360-player' class='video-js vjs-fluid vjs-big-play-centered ' controls preload='auto' crossorigin="anonymous" data-setup='{}'>
+        <p class='vjs-no-js'>
+          To view this video please enable JavaScript, and consider upgrading to a web browser that
+          <a href='https://videojs.com/html5-video-support/' target='_blank'>supports HTML5 video</a>
+        </p>
+    </video-js>
+
+    <script src="./dist/hoast360.bundle.js"></script>
+    <script>
+        var hoast360 = new HOAST360();
+
+        function init() {
+            hoast360.initialize("media/hoast_demo_o4/", "https://acousticheritagecollective.org/chemnitz-soundwalk/irs/", 4);
+        }
+
+        function stop() {
+            hoast360.reset();
+        }
+    </script>
+<br>
+    <h2>EXPERIENCE THE IMMERSIVE SOUNDWALK - YOUTUBE VERSION (EQUIRECTANGULAR VISION + BINAURAL AUDIO)</h2>
+<br>
+<iframe class="youtube-embed"
+      src="https://www.youtube.com/embed/ptVYzOecgWg?si=BzQuOhpsmojftCdE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+    </iframe>
+
+    <h2>LISTEN TO THE SOUND WALK</h2>
+<iframe style="border: 0; width: 100%; height: 120px;" src="https://bandcamp.com/EmbeddedPlayer/track=2649785179/size=large/bgcol=ffffff/linkcol=de270f/tracklist=false/artwork=small/transparent=true/" seamless><a href="https://acousticheritagecollective.bandcamp.com/track/soundwalking-the-culture-trail-h-henweg-binaural-decoding-chemnitz-2025">SOUNDWALKING THE CULTURE TRAIL  HÖHENWEG - BINAURAL DECODING (Chemnitz 2025) by Acoustic Heritage Collective</a></iframe>
+
+    <!-- IMAGE GALLERY inside text section -->
+    <h2 class="gallery-title">IMAGE GALLERY</h2>
+    <div class="gallery">
+      <figure><img src="chemnitz01.jpg" alt="Chemnitz photo 01" loading="lazy"></figure>
+      <figure><img src="chemnitz02.jpg" alt="Chemnitz photo 02" loading="lazy"></figure>
+      <figure><img src="chemnitz03.jpg" alt="Chemnitz photo 03" loading="lazy"></figure>
+      <figure><img src="chemnitz04.jpg" alt="Chemnitz photo 04" loading="lazy"></figure>
+      <figure><img src="chemnitz05.jpg" alt="Chemnitz photo 05" loading="lazy"></figure>
+      <figure><img src="chemnitz06.jpg" alt="Chemnitz photo 06" loading="lazy"></figure>
+      <figure><img src="chemnitz07.jpg" alt="Chemnitz photo 07" loading="lazy"></figure>
+      <figure><img src="chemnitz08.jpg" alt="Chemnitz photo 08" loading="lazy"></figure>
+      <figure><img src="chemnitz09.jpg" alt="Chemnitz photo 09" loading="lazy"></figure>
+    </div>
+  </section>
+
+  <!-- Lightbox overlay -->
+  <div class="lightbox" id="lightbox">
+    <span class="close">&times;</span>
+    <span class="prev">&#10094;</span>
+    <img src="" alt="Expanded image">
+    <span class="next">&#10095;</span>
+  </div>
+
+  <script>
+    // Paragraph fade-in on scroll
+    const paragraphs = document.querySelectorAll("p");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    paragraphs.forEach(p => observer.observe(p));
+
+    // Lightbox functionality
+    const galleryImages = document.querySelectorAll(".gallery img");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = lightbox.querySelector("img");
+    const closeBtn = lightbox.querySelector(".close");
+    const prevBtn = lightbox.querySelector(".prev");
+    const nextBtn = lightbox.querySelector(".next");
+    let currentIndex = 0;
+
+    function showImage(index) {
+      currentIndex = index;
+      lightboxImg.src = galleryImages[index].src;
+      lightbox.classList.add("active");
+    }
+
+    galleryImages.forEach((img, index) => {
+      img.addEventListener("click", () => showImage(index));
+    });
+
+    closeBtn.addEventListener("click", () => lightbox.classList.remove("active"));
+    prevBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex - 1 + galleryImages.length) % galleryImages.length;
+      showImage(currentIndex);
+    });
+    nextBtn.addEventListener("click", () => {
+      currentIndex = (currentIndex + 1) % galleryImages.length;
+      showImage(currentIndex);
+    });
+
+    // Close on background click
+    lightbox.addEventListener("click", (e) => {
+      if (e.target === lightbox) {
+        lightbox.classList.remove("active");
+      }
+    });
+
+    // Keyboard navigation
+    document.addEventListener("keydown", (e) => {
+      if (!lightbox.classList.contains("active")) return;
+      if (e.key === "ArrowLeft") prevBtn.click();
+      if (e.key === "ArrowRight") nextBtn.click();
+      if (e.key === "Escape") closeBtn.click();
+    });
+  </script>
+</body>
+</html>
